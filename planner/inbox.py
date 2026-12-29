@@ -9,5 +9,5 @@ def clean_text(text):
     return stripped_text
 
 def format_item(number, text):
-    return f"{number}) {text}"
+    return f"{number}. {text}"
 
