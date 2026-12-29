@@ -1,0 +1,9 @@
+This file is a log of my own ideas and design decisions, how I verify them with AI (Claude in this case), and how I check its output on sections its helped me with.
+
+## clean_text() and Tests with PyTest, 12/29/2026
+- **Who did what:** I wrote the function and tests, and Claude reviewed them and gave hints. Claude also supplied ther function: format_item() and its first test, as well as the CI workflow so far in the .yml file.  
+- **What I asked for:** How to begin writing tests for PyTest and what those tests should be about.
+- **What I checked:** I checked PyTest and Python docs for relevant functions such as str.strip() and an intro to creating tests for PyTest. I also checked the answers Claude gave me in my debugging for consistency with what it claims is the expected output. As Claude created the .yml file for me, I had to make sure that the tests after each push showed the correct outputs and understood each line.
+- **What was wrong or surprising:** "return" was used instead of "raise" which meant that the expected "ValueError"s were never really returned as errors, Python treats empty strings as False under boolean type .
+- **What I changed, rejected or rewrote, and why:** Python treating empty strings of bool type as False helped simplify the logic for how to treat text passed from str.strip() into: "if bool(stripped_text) == False:", instead of the initial direction of checking if there were remaining whitespaces + whether the remaining characters contained alphanumeric ones via "isspace()" and "isalnum()". I also made deliberate changes to the expected output from format_item() to test that the GitHub Actions Workflow worked and gave an error when broken.
+- **What I'm still unsure about:** How to create and run tests for future cases beyond text format, but this start helped a lot in familiarising myself with it.
