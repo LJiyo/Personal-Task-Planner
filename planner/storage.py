@@ -14,7 +14,6 @@ def add_item(conn, text, date):
     cleaned_text = clean_text(text)
     cursor = conn.execute("INSERT INTO inbox (text, saved_on) VALUES (?, ?)", (cleaned_text, date,))
     conn.commit() # Save this change so it doesn't disappear upon reopening.
-    
     return cursor.lastrowid
 
 def list_items(conn): # Fetch list of items stored in inbox
